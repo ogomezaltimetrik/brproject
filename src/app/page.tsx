@@ -14,6 +14,7 @@ import { Tooltip }     from "@/components/ds/Tooltip";
 import { Breadcrumb }  from "@/components/ds/Breadcrumb";
 import { Spinner }     from "@/components/ds/Spinner";
 import { ProgressBar } from "@/components/ds/ProgressBar";
+import { Header }      from "@/components/ds/Header";
 import React from "react";
 import {
   Search, Bell, Settings, Download, Plus, ArrowRight,
@@ -24,6 +25,7 @@ import {
 
 /* ─── Sidebar nav items ──────────────────────────────────── */
 const NAV = [
+  { id: "header",      label: "Header"       },
   { id: "colors",      label: "Colors"       },
   { id: "typography",  label: "Typography"   },
   { id: "buttons",     label: "Buttons"      },
@@ -201,6 +203,12 @@ export default function DesignSystemPage() {
               <Badge variant="navy"    dot>v1.0.0</Badge>
               <Badge variant="success" dot>Stable</Badge>
               <Badge variant="info">React + Tailwind</Badge>
+              <a
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#E8612C] text-white text-xs font-semibold rounded-full hover:bg-[#C44E1E] transition-colors"
+              >
+                View Dashboard 1 →
+              </a>
             </div>
           </div>
 
@@ -226,6 +234,87 @@ export default function DesignSystemPage() {
               </Card>
             ))}
           </div>
+
+          {/* ════════ HEADER ════════ */}
+          <Section id="header" title="Header" subtitle="Primary navigation bar with search, user profile and secondary menu.">
+            <div className="space-y-6">
+              {/* Default */}
+              <Card padding="none" className="overflow-hidden">
+                <div className="px-5 py-3 border-b border-[#E6E6E6] bg-white">
+                  <h4 className="text-sm font-semibold text-[#1A1A1A]">Default</h4>
+                  <p className="text-xs text-[#808080] mt-0.5">Full header with primary bar, search, user profile, and secondary navigation.</p>
+                </div>
+                <Header />
+              </Card>
+
+              {/* Custom user + notifications */}
+              <Card padding="none" className="overflow-hidden">
+                <div className="px-5 py-3 border-b border-[#E6E6E6] bg-white">
+                  <h4 className="text-sm font-semibold text-[#1A1A1A]">With Notifications</h4>
+                  <p className="text-xs text-[#808080] mt-0.5">Header with notification badge and custom user.</p>
+                </div>
+                <Header
+                  userName="John Doe"
+                  userInitials="JD"
+                  notifications={5}
+                />
+              </Card>
+
+              {/* Custom nav items */}
+              <Card padding="none" className="overflow-hidden">
+                <div className="px-5 py-3 border-b border-[#E6E6E6] bg-white">
+                  <h4 className="text-sm font-semibold text-[#1A1A1A]">Custom Navigation</h4>
+                  <p className="text-xs text-[#808080] mt-0.5">Minimal nav set with active state and badge count.</p>
+                </div>
+                <Header
+                  userName="Ana Martinez"
+                  userInitials="AM"
+                  appLabel="Trading"
+                  navItems={[
+                    { label: "Dashboard",  dropdown: false, active: true },
+                    { label: "Portfolio",  dropdown: true },
+                    { label: "Orders",     dropdown: true, badge: 3 },
+                    { label: "Reports",    dropdown: true },
+                    { label: "Settings",   dropdown: false },
+                  ]}
+                />
+              </Card>
+
+              {/* Props table */}
+              <Card padding="md">
+                <h4 className="text-sm font-semibold text-[#1A1A1A] mb-3">Props</h4>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#E6E6E6]">
+                        <th className="text-left py-2 px-3 text-xs font-semibold text-[#808080] uppercase">Prop</th>
+                        <th className="text-left py-2 px-3 text-xs font-semibold text-[#808080] uppercase">Type</th>
+                        <th className="text-left py-2 px-3 text-xs font-semibold text-[#808080] uppercase">Default</th>
+                        <th className="text-left py-2 px-3 text-xs font-semibold text-[#808080] uppercase">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody className="text-[#333]">
+                      {[
+                        ["userName",     "string",     '"Leslie Jones"', "Display name in the user menu"],
+                        ["userInitials", "string",     '"LJ"',           "Two-letter initials for avatar"],
+                        ["navItems",     "NavItem[]",  "DEFAULT_NAV",    "Secondary nav menu items"],
+                        ["appLabel",     "string",     '"Wealth"',       "App label next to hamburger icon"],
+                        ["notifications","number",     "0",              "Notification count badge on bell icon"],
+                        ["onSearch",     "(q) => void","—",              "Callback when search is submitted"],
+                      ].map(([prop, type, def, desc]) => (
+                        <tr key={prop} className="border-b border-[#F5F5F5]">
+                          <td className="py-2 px-3 font-mono text-xs text-[#E8612C]">{prop}</td>
+                          <td className="py-2 px-3 font-mono text-xs text-[#666]">{type}</td>
+                          <td className="py-2 px-3 font-mono text-xs text-[#999]">{def}</td>
+                          <td className="py-2 px-3 text-xs text-[#555]">{desc}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Card>
+            </div>
+          </Section>
 
           {/* ════════ COLORS ════════ */}
           <Section id="colors" title="Colors" subtitle="Brand palette with semantic and neutral scales.">
