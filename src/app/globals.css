@@ -1,10 +1,293 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
+  /* ─── Brand Colors ──────────────────────────────────────── */
   --color-brand-navy:    #003057;
   --color-brand-orange:  #E8612C;
   --color-brand-teal:    #00A3A1;
+
+  /* ─── Font Primitives ───────────────────────────────────── */
+
+  /* Family */
+  --font-family-brand: "Inter", sans-serif;
+
+  /* Size scale */
+  --font-size-12: 0.75rem;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-20: 1.25rem;
+  --font-size-24: 1.5rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+
+  /* Weight scale */
+  --font-weight-light:     300;
+  --font-weight-regular:   400;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+
+  /* Line-height scale */
+  --line-height-16: 1rem;
+  --line-height-20: 1.25rem;
+  --line-height-24: 1.5rem;
+  --line-height-28: 1.75rem;
+  --line-height-32: 2rem;
+  --line-height-36: 2.25rem;
+
+  /* ─── Semantic Font Tokens — Headlines ──────────────────── */
+  --font-headline-h1-size:        var(--font-size-32);
+  --font-headline-h1-weight:      var(--font-weight-extrabold);
+  --font-headline-h1-line-height: var(--line-height-36);
+
+  --font-headline-h2-size:        var(--font-size-28);
+  --font-headline-h2-weight:      var(--font-weight-extrabold);
+  --font-headline-h2-line-height: var(--line-height-32);
+
+  --font-headline-h3-size:        var(--font-size-24);
+  --font-headline-h3-weight:      var(--font-weight-bold);
+  --font-headline-h3-line-height: var(--line-height-28);
+
+  --font-headline-h4-size:        var(--font-size-20);
+  --font-headline-h4-weight:      var(--font-weight-bold);
+  --font-headline-h4-line-height: var(--line-height-24);
+
+  --font-headline-h5-size:        var(--font-size-16);
+  --font-headline-h5-weight:      var(--font-weight-semibold);
+  --font-headline-h5-line-height: var(--line-height-20);
+
+  /* ─── Semantic Font Tokens — Body ───────────────────────── */
+  --font-body-large-size:              var(--font-size-16);
+  --font-body-large-line-height:       var(--line-height-24);
+  --font-body-large-regular-weight:    var(--font-weight-regular);
+  --font-body-large-semibold-weight:   var(--font-weight-semibold);
+  --font-body-large-bold-weight:       var(--font-weight-bold);
+
+  --font-body-medium-size:             var(--font-size-14);
+  --font-body-medium-line-height:      var(--line-height-20);
+  --font-body-medium-regular-weight:   var(--font-weight-regular);
+  --font-body-medium-semibold-weight:  var(--font-weight-semibold);
+  --font-body-medium-bold-weight:      var(--font-weight-bold);
+
+  --font-body-small-size:              var(--font-size-12);
+  --font-body-small-line-height:       var(--line-height-16);
+  --font-body-small-regular-weight:    var(--font-weight-regular);
+  --font-body-small-semibold-weight:   var(--font-weight-semibold);
+  --font-body-small-bold-weight:       var(--font-weight-bold);
+
+  /* ─── Semantic Font Tokens — Utility ────────────────────── */
+  --font-utility-link-size:        var(--font-size-14);
+  --font-utility-link-line-height: var(--line-height-20);
+  --font-utility-link-weight:      var(--font-weight-semibold);
+
+  /* ─── Numeric Primitives (px scale) ────────────────────── */
+  --px-1:  1px;
+  --px-2:  2px;
+  --px-3:  3px;
+  --px-4:  4px;
+  --px-6:  6px;
+  --px-8:  8px;
+  --px-12: 12px;
+  --px-16: 16px;
+  --px-24: 24px;
+  --px-32: 32px;
+  --px-40: 40px;
+  --px-48: 48px;
+  --px-64: 64px;
+  --px-80: 80px;
+  --px-96: 96px;
+
+  /* ─── Spacing Tokens ────────────────────────────────────── */
+  --spacing-sp-2:  var(--px-2);
+  --spacing-sp-4:  var(--px-4);
+  --spacing-sp-6:  var(--px-6);
+  --spacing-sp-8:  var(--px-8);
+  --spacing-sp-12: var(--px-12);
+  --spacing-sp-16: var(--px-16);
+  --spacing-sp-24: var(--px-24);
+  --spacing-sp-32: var(--px-32);
+  --spacing-sp-40: var(--px-40);
+  --spacing-sp-48: var(--px-48);
+  --spacing-sp-64: var(--px-64);
+  --spacing-sp-80: var(--px-80);
+  --spacing-sp-96: var(--px-96);
+
+  /* ─── Radius Tokens ─────────────────────────────────────── */
+  --radius-xxs: var(--px-2);
+  --radius-xs:  var(--px-4);
+  --radius-s:   var(--px-8);
+  --radius-m:   var(--px-12);
+  --radius-l:   var(--px-16);
+  --radius-xl:  var(--px-24);
+  --radius-xxl: var(--px-32);
+
+  /* ─── Border Width Tokens ───────────────────────────────── */
+  --border-width-100: var(--px-1);
+  --border-width-200: var(--px-2);
+  --border-width-300: var(--px-3);
+  --border-width-400: var(--px-4);
+
+  /* ─── Color Primitives — Blue ───────────────────────────── */
+  --blue-50:  #fafcff;
+  --blue-100: #f5fafe;
+  --blue-150: #e7f1fc;
+  --blue-200: #d2e3f9;
+  --blue-250: #bad1f5;
+  --blue-300: #96bcf8;
+  --blue-350: #6ca5fe;
+  --blue-400: #4985fd;
+  --blue-450: #2662fc;
+  --blue-500: #0b49ea;
+  --blue-550: #0f3db5;
+  --blue-600: #0b309d;
+  --blue-650: #082485;
+  --blue-700: #032372;
+  --blue-750: #001f5a;
+  --blue-800: #00164d;
+  --blue-850: #000c36;
+
+  /* ─── Color Primitives — Green ──────────────────────────── */
+  --green-100: #edf4ee;
+  --green-200: #cde2d2;
+  --green-300: #93be9c;
+  --green-400: #60a478;
+  --green-500: #348347;
+  --green-600: #2a6e3a;
+  --green-700: #20592e;
+  --green-800: #174423;
+  --green-900: #0f3018;
+
+  /* ─── Color Primitives — Red ────────────────────────────── */
+  --red-100: #fce9ea;
+  --red-200: #f7c2c5;
+  --red-300: #ed838a;
+  --red-400: #e55057;
+  --red-500: #cc2330;
+  --red-600: #a81c28;
+  --red-700: #85151f;
+  --red-800: #620e17;
+  --red-900: #3f080f;
+
+  /* ─── Color Primitives — Orange ─────────────────────────── */
+  --orange-100: #feede4;
+  --orange-200: #fdcaa7;
+  --orange-300: #fca166;
+  --orange-400: #f9873e;
+  --orange-500: #ee7624;
+  --orange-600: #c45d1c;
+  --orange-700: #9a4615;
+  --orange-800: #702f0e;
+  --orange-900: #461907;
+
+  /* ─── Color Primitives — Azure ──────────────────────────── */
+  --azure-100: #d9f1ff;
+  --azure-200: #a6ddff;
+  --azure-300: #73c9ff;
+  --azure-400: #3fb7ff;
+  --azure-500: #009fff;
+  --azure-600: #0077bf;
+  --azure-700: #00578c;
+  --azure-800: #002c45;
+  --azure-900: #001a2b;
+
+  /* ─── Color Primitives — Chetwode ───────────────────────── */
+  --chetwode-100: #e6e7f9;
+  --chetwode-200: #c5c7ef;
+  --chetwode-300: #a4a7e5;
+  --chetwode-400: #8387dc;
+  --chetwode-500: #5a5fd0;
+  --chetwode-600: #43489c;
+  --chetwode-700: #313472;
+  --chetwode-800: #171939;
+  --chetwode-900: #0f0f22;
+
+  /* ─── Color Primitives — Denim ──────────────────────────── */
+  --denim-100: #dae5f8;
+  --denim-200: #a9c2ed;
+  --denim-300: #779fe3;
+  --denim-400: #477cd9;
+  --denim-500: #0a51cc;
+  --denim-600: #063c99;
+  --denim-700: #052c70;
+  --denim-800: #021638;
+  --denim-900: #010d21;
+
+  /* ─── Color Primitives — Green Haze ─────────────────────── */
+  --green-haze-100: #d9f6ec;
+  --green-haze-200: #a8ead2;
+  --green-haze-300: #78ddb8;
+  --green-haze-400: #47d19f;
+  --green-haze-500: #03c37e;
+  --green-haze-600: #07915f;
+  --green-haze-700: #066a45;
+  --green-haze-800: #023522;
+  --green-haze-900: #011f15;
+
+  /* ─── Color Primitives — Orange Haze ────────────────────── */
+  --orange-haze-100: #ffe7db;
+  --orange-haze-200: #ffc6ad;
+  --orange-haze-300: #ffa57e;
+  --orange-haze-400: #ff854f;
+  --orange-haze-500: #ff5c14;
+  --orange-haze-600: #bf450f;
+  --orange-haze-700: #8c320a;
+  --orange-haze-800: #451905;
+  --orange-haze-900: #2a0f02;
+
+  /* ─── Semantic Color Tokens — Brand ─────────────────────── */
+  --brand-100: var(--blue-50);
+  --brand-200: var(--blue-150);
+  --brand-300: var(--blue-250);
+  --brand-400: var(--blue-350);
+  --brand-500: var(--blue-450);
+  --brand-600: var(--blue-550);
+  --brand-700: var(--blue-650);
+  --brand-800: var(--blue-750);
+  --brand-900: var(--blue-850);
+
+  /* ─── Semantic Color Tokens — Status ────────────────────── */
+  --error-light:   var(--red-100);
+  --error-accent:  var(--red-500);
+  --success-light: var(--green-100);
+  --success-accent: var(--green-500);
+  --warning-light: var(--orange-100);
+  --warning-accent: var(--orange-500);
+
+  /* ─── Neutral UI ─────────────────────────────────────────── */
+  --neutral-ui-50:  #f2f4f5;
+  --neutral-ui-500: #656c70;
+
+  /* ─── Semantic Tokens — Buttons ─────────────────────────── */
+  --color-surface-button-primary-default:    var(--blue-500);
+  --color-surface-button-primary-hover:      var(--blue-550);
+  --color-surface-button-primary-active:     var(--blue-650);
+  --color-text-button-primary-default:       #ffffff;
+
+  --color-surface-button-secondary-default:  #ffffff;
+  --color-surface-button-secondary-hover:    var(--neutral-ui-50);
+  --color-border-button-secondary-default:   var(--neutral-ui-500);
+  --color-text-button-secondary-default:     var(--neutral-ui-500);
+
+  --color-surface-button-tertiary-default:   var(--neutral-ui-50);
+  --color-surface-button-tertiary-hover:     var(--blue-150);
+  --color-text-button-tertiary-default:      var(--blue-500);
+
+  --color-surface-button-error-default:      var(--red-500);
+  --color-surface-button-error-hover:        var(--red-600);
+  --color-surface-button-error-active:       var(--red-700);
+  --color-text-button-error-default:         #ffffff;
+
+  --color-text-link-default:                 var(--blue-500);
+  --color-text-link-hover:                   var(--blue-600);
+
+  /* ─── Semantic Tokens — Chips ────────────────────────────── */
+  --color-surface-chip-default:              #f6f7f8;
+  --color-surface-chip-hover:                var(--neutral-ui-50);
+  --color-surface-chip-selected:             var(--blue-150);
+  --color-stroke-light:                      #d6dade;
+  --color-text-dark-accent:                  var(--blue-750);
+  --color-text-selected:                     var(--blue-550);
 }
 
 * {

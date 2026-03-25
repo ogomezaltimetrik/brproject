@@ -27,7 +27,8 @@ export function Tooltip({ content, children, placement = "top" }: TooltipProps) 
       {show && (
         <span
           className={clsx(
-            "absolute z-50 px-2.5 py-1.5 bg-[#1A1A1A] text-white text-xs rounded-md whitespace-nowrap pointer-events-none shadow-lg",
+            "absolute z-50 px-3 py-2 bg-[#25292d] text-white text-xs font-normal rounded-[8px] whitespace-nowrap pointer-events-none",
+            "shadow-[0px_2px_8px_rgba(0,0,0,0.15)]",
             placements[placement]
           )}
         >
